@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+
+# Turbo
+.turbo/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+coverage/
