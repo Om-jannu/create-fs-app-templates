@@ -2,7 +2,8 @@
   "name": "my-app",
   "version": "0.0.0",
   "private": true,
-  "description": "my-app - Full-stack monorepo",
+  "packageManager": "npm@10.0.0",
+  "description": "{{PROJECT_NAME}} - Full-stack monorepo",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "turbo dev",
