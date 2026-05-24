@@ -1,5 +1,5 @@
 {
-  "name": "@{{PROJECT_NAME}}/typescript-config",
+  "name": "@my-app/typescript-config",
   "version": "0.0.1",
   "private": true,
   "license": "MIT"

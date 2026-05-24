@@ -1,5 +1,5 @@
 {
-  "name": "@{{PROJECT_NAME}}/eslint-config",
+  "name": "@my-app/eslint-config",
   "version": "0.0.1",
   "private": true,
   "main": "index.js",
