@@ -32,7 +32,16 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
-  console.log(`Application running on: http://localhost:${port}`);
-  console.log(`Swagger docs at:        http://localhost:${port}/api`);
+
+  console.log(`\n🚀  Application running on: http://localhost:${port}`);
+  console.log(`📖  Swagger docs at:        http://localhost:${port}/api\n`);
+
+  if (!process.env.DATABASE_URL) {
+    console.error('❌  DATABASE_URL is not set. Run the setup steps:\n');
+    console.error('    1. cp apps/backend/.env.example apps/backend/.env');
+    console.error('    2. docker-compose up -d postgres');
+    console.error('    3. cd apps/backend && npm run prisma:migrate');
+    console.error('    4. Restart: npm run dev\n');
+  }
 }
 bootstrap();
