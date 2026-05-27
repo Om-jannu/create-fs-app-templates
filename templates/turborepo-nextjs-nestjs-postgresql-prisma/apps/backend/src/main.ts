@@ -1,3 +1,5 @@
+import 'dotenv/config';
+import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -6,13 +8,6 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // CORS
-  app.enableCors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-    credentials: true,
-  });
-
-  // Global validation pipe
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -21,10 +16,14 @@ async function bootstrap() {
     }),
   );
 
-  // Swagger API docs
+  app.enableCors({
+    origin: process.env.FRONTEND_URL ?? 'http://localhost:3000',
+    credentials: true,
+  });
+
   const config = new DocumentBuilder()
     .setTitle('{{PROJECT_NAME}} API')
-    .setDescription('REST API documentation for {{PROJECT_NAME}}')
+    .setDescription('REST API documentation')
     .setVersion('1.0')
     .build();
   const document = SwaggerModule.createDocument(app, config);
@@ -32,16 +31,17 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
-
-  console.log(`\n🚀  Application running on: http://localhost:${port}`);
-  console.log(`📖  Swagger docs at:        http://localhost:${port}/api\n`);
+  console.log(`🚀  Server listening on http://localhost:${port}`);
+  console.log(`📚  Swagger docs at  http://localhost:${port}/api`);
 
   if (!process.env.DATABASE_URL) {
-    console.error('❌  DATABASE_URL is not set. Run the setup steps:\n');
-    console.error('    1. cp apps/backend/.env.example apps/backend/.env');
-    console.error('    2. docker-compose up -d postgres');
-    console.error('    3. cd apps/backend && npm run prisma:migrate');
-    console.error('    4. Restart: npm run dev\n');
+    console.error(
+      '\n❌  DATABASE_URL not set.\n' +
+        '    1. cp apps/backend/.env.example apps/backend/.env\n' +
+        '    2. docker-compose up -d postgres\n' +
+        '    3. cd apps/backend && npm run prisma:migrate\n',
+    );
   }
 }
-bootstrap();
+
+void bootstrap();

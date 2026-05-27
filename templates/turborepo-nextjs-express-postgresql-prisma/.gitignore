@@ -1,41 +1,42 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # Dependencies
 node_modules
 .pnp
 .pnp.js
 
-# Build outputs
-dist
-build
-.next
-out
-
-# Turbo
-.turbo
-
-# Environment
+# Local env files
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
-# Logs
-*.log
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+
+
+# Debug
 npm-debug.log*
 yarn-debug.log*
+yarn-error.log*
 
-# OS
+# Misc
 .DS_Store
-Thumbs.db
-
-# IDE
-.idea
-.vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Prisma
+*.pem
 prisma/migrations
+
+# Prisma generated client
+generated/

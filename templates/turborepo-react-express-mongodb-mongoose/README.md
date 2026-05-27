@@ -4,27 +4,26 @@ Full-stack monorepo — React (Vite) · Express · MongoDB · Mongoose · Turbor
 
 ## Stack
 
-| Layer     | Technology                              |
-|-----------|-----------------------------------------|
-| Monorepo  | Turborepo                               |
-| Frontend  | React 19 + Vite + Tailwind CSS v4       |
-| Backend   | Express 4 + Zod validation              |
-| ODM       | Mongoose 8                              |
-| Database  | MongoDB 7                               |
-| Language  | TypeScript (strict)                     |
+| Layer    | Technology                            |
+|----------|---------------------------------------|
+| Monorepo | Turborepo 2 (TUI, remote cache ready) |
+| Frontend | React 19 · Vite · Tailwind CSS v4     |
+| Backend  | Express 4 · Zod validation            |
+| ODM      | Mongoose 8                            |
+| Database | MongoDB 7                             |
+| Language | TypeScript (strict)                   |
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 20+
-- Docker & Docker Compose
+- Node.js 20+ · Docker & Docker Compose
 
-### 1. Install dependencies
+### 1. Install
 ```bash
 npm install
 ```
 
-### 2. Configure environment ⚠️ (do this before starting)
+### 2. Configure environment ⚠️
 ```bash
 cp apps/backend/.env.example apps/backend/.env
 cp apps/frontend/.env.example apps/frontend/.env
@@ -35,7 +34,7 @@ cp apps/frontend/.env.example apps/frontend/.env
 docker-compose up -d mongo
 ```
 
-### 4. Start dev servers
+### 4. Start dev
 ```bash
 npm run dev
 ```
@@ -46,42 +45,12 @@ npm run dev
 | Backend  | http://localhost:3001        |
 | Health   | http://localhost:3001/health |
 
-## Project Structure
+## Scripts
 
-```
-.
-├── apps/
-│   ├── frontend/          # React + Vite SPA
-│   │   └── src/
-│   │       ├── App.tsx
-│   │       └── components/
-│   └── backend/           # Express REST API
-│       └── src/
-│           ├── models/    # Mongoose schemas
-│           ├── routes/    # Users CRUD
-│           ├── lib/       # DB connection
-│           └── middleware/
-├── docker-compose.yml
-├── turbo.json
-└── package.json
-```
-
-## API Endpoints
-
-| Method | Path        | Description       |
-|--------|-------------|-------------------|
-| GET    | /health     | Health check      |
-| GET    | /users      | List all users    |
-| GET    | /users/:id  | Get user by id    |
-| POST   | /users      | Create user       |
-| PATCH  | /users/:id  | Update user       |
-| DELETE | /users/:id  | Delete user       |
-
-## Available Scripts
-
-| Command           | Description                  |
-|-------------------|------------------------------|
-| `npm run dev`     | Start all apps in watch mode |
-| `npm run build`   | Build all apps               |
-| `npm run lint`    | Lint all apps                |
-| `npm run format`  | Format with Prettier         |
+| Command               | Description          |
+|-----------------------|----------------------|
+| `npm run dev`         | Start all (watch)    |
+| `npm run build`       | Build all            |
+| `npm run check-types` | Type-check all       |
+| `npm run lint`        | Lint all             |
+| `npm run format`      | Prettier             |
