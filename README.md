@@ -1,102 +1,186 @@
-# Create-FS-App Templates
+# create-fs-app-templates
 
-Official templates for [create-fs-app](https://github.com/YOUR_USERNAME/create-fs-app).
+Official and community templates for [create-fs-app](https://github.com/Om-jannu/create-fs-app).
 
-## Available Templates
+> This repo is the template source for the CLI — you don't need to clone it to use create-fs-app.  
+> Just run `npx create-fs-app my-app` and the CLI fetches templates automatically.
 
-### 1. turborepo-nextjs-nestjs-postgresql-prisma
-Production-ready full-stack monorepo with:
-- **Frontend**: Next.js 15 with App Router, TypeScript, Tailwind CSS
-- **Backend**: NestJS with Prisma ORM
-- **Database**: PostgreSQL
-- **Features**: Docker setup, Swagger API docs, shared packages, full-stack TypeScript
+---
 
-### 2. turborepo-react-express-mongodb-mongoose
-MERN stack monorepo with:
-- **Frontend**: React 18 with Vite, TypeScript, Tailwind CSS
-- **Backend**: Express.js with Mongoose ODM
-- **Database**: MongoDB
-- **Features**: Docker setup, shared packages, REST API, clean architecture
+## Table of Contents
 
-### 3. turborepo-nextjs-express-postgresql-prisma
-Simplified full-stack monorepo with:
-- **Frontend**: Next.js 15 with App Router, TypeScript, Tailwind CSS
-- **Backend**: Express.js with Prisma ORM
-- **Database**: PostgreSQL
-- **Features**: Docker setup, lightweight backend, shared packages
+- [Official Templates](#official-templates)
+- [Contributed Templates](#contributed-templates)
+- [Template Structure](#template-structure)
+- [Registry Format](#registry-format)
+- [Local Development with the CLI](#local-development-with-the-cli)
+- [Contributing a Template](#contributing-a-template)
 
-## Usage
+---
 
-These templates are used automatically by create-fs-app:
+## Official Templates
 
-```bash
-npx create-fs-app my-project
-```
+Official templates are built and maintained by the create-fs-app team.  
+They are the primary targets of the interactive wizard and stack flags.
 
-Or specify a template directly:
+| Key | Stack |
+|-----|-------|
+| `turborepo-nextjs-nestjs-postgresql-prisma` | Next.js 16 · NestJS 11 · PostgreSQL 16 · Prisma 5 |
+| `turborepo-nextjs-express-postgresql-prisma` | Next.js 15 · Express 4 · PostgreSQL 16 · Prisma 5 |
+| `turborepo-nextjs-nestjs-mongodb-mongoose` | Next.js 16 · NestJS 11 · MongoDB 7 · Mongoose 8 |
+| `turborepo-nextjs-express-mongodb-mongoose` | Next.js 15 · Express 4 · MongoDB 7 · Mongoose 8 |
+| `turborepo-react-nestjs-postgresql-prisma` | React 19 (Vite) · NestJS 11 · PostgreSQL 16 · Prisma 5 |
+| `turborepo-react-express-postgresql-prisma` | React 19 (Vite) · Express 4 · PostgreSQL 16 · Prisma 5 |
+| `turborepo-react-nestjs-mongodb-mongoose` | React 19 (Vite) · NestJS 11 · MongoDB 7 · Mongoose 8 |
+| `turborepo-react-express-mongodb-mongoose` | React 19 (Vite) · Express 4 · MongoDB 7 · Mongoose 8 |
 
-```bash
-npx create-fs-app my-project --template turborepo-nextjs-nestjs-postgresql-prisma
-```
+### Common features across all official templates
 
-## Template Features
+- ✅ Turborepo monorepo — optimised task pipeline
+- ✅ TypeScript strict mode throughout
+- ✅ Tailwind CSS v4
+- ✅ Shared packages (`packages/shared`, `packages/eslint-config`, `packages/typescript-config`)
+- ✅ Docker Compose for local database
+- ✅ ESLint + Prettier
+- ✅ Example CRUD API + matching frontend page
 
-All templates include:
-- ✅ Full TypeScript support
-- ✅ Monorepo setup with Turborepo
-- ✅ Shared packages for code reuse
-- ✅ Docker Compose for local development
-- ✅ Environment configuration examples
-- ✅ ESLint and Prettier
-- ✅ Production-ready structure
-- ✅ Example CRUD operations
-- ✅ Modern UI components
+---
 
-## Manual Testing
+## Contributed Templates
 
-To test a template manually:
+Contributed templates are community-built variants with additional tooling (GraphQL, tRPC, Redis, custom auth, etc.).
+
+Each contributed template has a permanent **UUID v4** that never changes even if the key is renamed.
 
 ```bash
-# Clone this repo
-git clone https://github.com/YOUR_USERNAME/create-fs-app-templates.git
-cd create-fs-app-templates/templates
+# Browse contributed templates and copy a UUID
+npx create-fs-app list --contributed
 
-# Copy a template
-cp -r turborepo-nextjs-nestjs-postgresql-prisma ~/my-test-app
-cd ~/my-test-app
-
-# Replace 'my-app' with your project name in all files
-find . -type f -exec sed -i '' 's/my-app/your-project-name/g' {} +
-
-# Install and run
-npm install
-docker-compose up -d
-npm run dev
+# Scaffold from a contributed template
+npx create-fs-app my-app --template <uuid>
 ```
 
-## Project Structure
+To submit your own contributed template, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-Each template follows this structure:
+---
+
+## Template Structure
+
+Every template (official and contributed) lives under `templates/<key>/` and follows this layout:
 
 ```
-template-name/
+templates/turborepo-nextjs-nestjs-postgresql-prisma/
 ├── apps/
-│   ├── web/         # Frontend app
-│   └── api/         # Backend app
+│   ├── web/               # Frontend (Next.js / React / Vue)
+│   │   ├── src/
+│   │   ├── package.json   # contains "my-app" placeholder
+│   │   └── ...
+│   └── api/               # Backend (NestJS / Express / Fastify / Koa)
+│       ├── src/
+│       ├── package.json   # contains "my-app" placeholder
+│       └── ...
 ├── packages/
-│   ├── shared/      # Shared types & utilities
-│   ├── eslint-config/    # Shared ESLint config
-│   └── typescript-config/ # Shared TypeScript config
+│   ├── shared/            # Shared TypeScript types & utilities
+│   ├── eslint-config/     # Shared ESLint config
+│   └── typescript-config/ # Shared tsconfig bases
 ├── docker-compose.yml
 ├── turbo.json
-└── package.json
+├── package.json           # Root — contains "my-app" placeholder
+└── .env.example
 ```
 
-## Contributing
+### Placeholder convention
 
-Contributions are welcome! Please read the contributing guidelines before submitting PRs.
+The CLI automatically replaces the string `my-app` everywhere in file contents and file names with the user's chosen project name.  
+Use `my-app` as the canonical placeholder in all template files.
+
+---
+
+## Registry Format
+
+The CLI reads `registry.json` at the repo root. The current schema is **version 2**:
+
+```json
+{
+  "version": 2,
+  "repoUrl": "https://github.com/Om-jannu/create-fs-app-templates",
+  "branch": "master",
+  "official": {
+    "<template-key>": {
+      "id": "<uuid-v4>",
+      "description": "One-line description",
+      "features": ["Feature 1", "Feature 2"],
+      "supports": {
+        "eslint": true,
+        "prettier": true,
+        "docker": true,
+        "turbopack": false
+      }
+    }
+  },
+  "contributed": {
+    "<template-key-with-variant>": {
+      "id": "<uuid-v4>",
+      "contributor": {
+        "github": "username",
+        "url": "https://github.com/username",
+        "repoUrl": "https://github.com/username/template-repo"
+      },
+      "description": "One-line description",
+      "features": ["Feature 1", "Feature 2"],
+      "supports": {
+        "eslint": true,
+        "prettier": true,
+        "docker": true,
+        "turbopack": false
+      }
+    }
+  }
+}
+```
+
+**Rules:**
+- Official entries must not have a `contributor` field
+- Contributed entries must have all three `contributor` fields: `github`, `url`, `repoUrl`
+- UUIDs must be v4 and unique across both sections
+- A contributed key cannot exactly match an official key
+
+Validate the registry:
+
+```bash
+node scripts/validate-registry.mjs
+```
+
+---
+
+## Local Development with the CLI
+
+Test template changes locally without pushing to GitHub:
+
+```bash
+# 1. Clone both repos side by side
+git clone https://github.com/Om-jannu/create-fs-app.git
+git clone https://github.com/Om-jannu/create-fs-app-templates.git
+
+# 2. Build and link the CLI
+cd create-fs-app
+npm install && npm run build && npm link
+
+# 3. Scaffold using your local templates
+create-fs-app my-test-app \
+  --frontend next.js --backend nest.js --database postgresql --orm prisma \
+  --local-templates ../create-fs-app-templates \
+  --yes
+```
+
+---
+
+## Contributing a Template
+
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for the full guide on how to add a contributed template using `scripts/add-template.mjs`.
+
+---
 
 ## License
 
 MIT
-
