@@ -1,3 +1,11 @@
+> [!IMPORTANT]
+> **This repository is archived.** Since create-fs-app v3, the templates and the registry live in the monorepo at
+> [`Om-jannu/create-fs-app` → `templates/`](https://github.com/Om-jannu/create-fs-app/tree/master/templates).
+> Contribute new templates there.
+>
+> This repo is kept read-only so that **create-fs-app v2.x** keeps working: v2 downloads its registry and templates from here.
+> To get the current templates, upgrade: `npx create-fs-app@latest my-app`.
+
 # create-fs-app-templates
 
 Official and community templates for [create-fs-app](https://github.com/Om-jannu/create-fs-app).
